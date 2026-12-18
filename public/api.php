@@ -47,6 +47,11 @@ foreach ($players as $p) {
         $row[$label] = $avg_getters[$key]($p);
     }
 
+    // Shooting volume behind fg_pct/ft_pct, per game (always included, even when FG%/FT% are punted)
+    foreach (['fgm', 'fga', 'ftm', 'fta'] as $stat) {
+        $row[$stat] = round($p['total_' . $stat] / $p['gp'], 1);
+    }
+
     foreach ($z_labels as $key => $label) {
         if (in_array($key, $punt)) continue;
         $row[$label] = $p['z_' . $key];
