@@ -76,6 +76,9 @@ Resources:
                   - cloudformation:ExecuteChangeSet
                   - cloudformation:GetTemplateSummary
                   - cloudformation:ListStackResources
+                  # Newer SAM CLI versions read the managed-default stack before using its bucket
+                  - cloudformation:GetTemplate
+                  - cloudformation:DescribeStackResource
                 Resource:
                   - !Sub arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/nba-stats*/*
                   - !Sub arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/aws-sam-cli-managed-default/*
